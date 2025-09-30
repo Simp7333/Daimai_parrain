@@ -1,0 +1,234 @@
+@import 'src/theme/variables.scss';
+
+/* profile.page.scss */
+.profile-container {
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* États de chargement et d'erreur */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  text-align: center;
+  
+  ion-spinner {
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    color: $color-medium-gray;
+    font-size: 0.9rem;
+  }
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  text-align: center;
+  padding: 2rem;
+  
+  ion-icon {
+    color: $color-error;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    color: $color-dark-gray;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: $color-medium-gray;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.profile-header {
+  background: $color-primary-dark;
+  color: white;
+  padding: 1rem;
+  position: relative;
+  .name{
+    text-align: center;
+    font-weight: bold
+    ;
+  }
+  .back-btn {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: $color-gray-transparent;
+    border-radius: 50%;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.profile-info {
+  display: flex;
+  gap: 1rem;             /* espace entre l’image et les détails */
+  margin-top: 1rem;
+  text-align: left;      /* pour que le texte s’aligne à gauche */
+
+  .photo img {
+    margin-top: 15px;
+    width: 100%;            /* occupe toute la largeur dispo */
+    max-width: 120px;       /* limite la taille max */
+    height: auto;           /* conserve les proportions */
+    aspect-ratio: 1 / 1;    /* garde la forme carrée */
+    border-radius: 50%;
+    border: 3px solid #fff;
+    flex-shrink: 0;         /* empêche l’image de rétrécir trop */
+    object-fit: cover;      /* évite la déformation */
+  }
+  .details {
+    font-size: 0.9rem;
+    max-width: 300px;
+    text-align: center;
+    // font-size: 12px;
+    p{
+      font-size: 10px;
+    }
+    strong {
+      color: $color-success;
+      margin-right: 10px;
+      text-align: right;
+    }
+  }
+}
+.amount {
+  justify-content:baseline;
+  text-align: right;
+  color: $color-success;
+  font-weight: bold;
+}
+/* profile.page.scss — styles pour la section association */
+.association-card {
+  color: white;
+  padding: 1rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: $color-light-gray; /* gris clair proche du screenshot */
+}
+
+/* pastille circulaire contenant le logo */
+.assoc-badge {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 50%;
+  background: $color-beige-warm; /* beige chaud */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: -9%;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset;
+  border: 1px solid #FFFFFF;
+}
+
+/* image du logo à l'intérieur de la pastille */
+.assoc-badge img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  display: block;
+}
+
+/* contenu texte à droite de la pastille */
+.assoc-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 10px;
+  min-width: 0; /* pour couper le texte proprement */
+}
+
+.assoc-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $color-very-dark-gray;
+}
+
+.assoc-text {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: $color-medium-gray;
+  line-height: 1.3;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bonjour-section{
+  padding: 1rem;
+  position: relative;
+  align-items: center;
+}
+.aider-section {
+  padding: 1rem;
+  position: relative;
+  font-size: 12px;
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    margin-top: -5%;
+  }
+}
+
+.aider-section .box {
+  background: $color-light-green;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.actions {
+  text-align: center;
+  margin: 1.5rem;
+
+  .share {
+    font-size: 0.9rem;
+    text-transform: none;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+    color: $color-orange;
+    
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .sponsor {
+    border-radius: 12px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(8, 203, 0, 0.3);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}

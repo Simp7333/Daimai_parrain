@@ -1,0 +1,36 @@
+<app-header></app-header>
+<ion-content class="page-rapports">
+  <!-- zone de recherche + filtres -->
+ 
+  <!-- titre section -->
+  <h2 class="section-title">Historique de payment</h2>
+
+  <!-- liste des rapports -->
+  <div class="list">
+    <div class="card-rapport" *ngFor="let h of historiques">
+      <div class="card-left">
+        <ion-icon name="checkmark-done-circle"></ion-icon>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>{{ h.titre }}</h3>
+          <div class="actions">
+            <ion-button fill="clear" size="small">
+              <ion-icon name="cloud-download-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small">
+              <ion-icon name="eye-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <p class="subtitle">{{ h.details }}</p>
+        <div class="meta">
+          <span class="date">{{ h.date }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- footer navigation -->
+<app-footer></app-footer>

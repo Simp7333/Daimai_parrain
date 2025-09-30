@@ -1,0 +1,7 @@
+{
+  "name": "daimai",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,62 @@
+<app-header></app-header>
+<ion-content class="page-rapports">
+  <!-- zone de recherche + filtres -->
+  <div class="filters">
+    <ion-searchbar [(ngModel)]="query" placeholder="Recherches..."></ion-searchbar>
+    <div class="selects">
+      <ion-select [(ngModel)]="enfant" placeholder="Enfants">
+        <ion-select-option value="Tous">Tous</ion-select-option>
+        <ion-select-option value="Aminata">Aminata</ion-select-option>
+      </ion-select>
+
+      <ion-select [(ngModel)]="type" placeholder="Bulletins">
+        <ion-select-option value="Tous">Tous</ion-select-option>
+        <ion-select-option value="Présence">Présence</ion-select-option>
+        <ion-select-option value="Sport">Sport</ion-select-option>
+        <ion-select-option value="Bulletin">Bulletin</ion-select-option>
+        <ion-select-option value="Reçu">Reçu</ion-select-option>
+      </ion-select>
+
+      <ion-button fill="outline">Disponibles</ion-button>
+    </div>
+  </div>
+
+  <!-- titre section -->
+  <h2 class="section-title">Rapports</h2>
+
+  <!-- liste des rapports -->
+  <div class="list">
+    <div class="card-rapport" *ngFor="let r of rapports">
+      <div class="card-left">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>{{ r.titre }}</h3>
+          <div class="actions">
+            <ion-button fill="clear" size="small">
+              <ion-icon name="cloud-download-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small">
+              <ion-icon name="eye-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <p class="subtitle">{{ r.details }}</p>
+        <div class="meta">
+          <span class="date">{{ r.date }}</span>
+          <ion-badge class="tag">{{ r.tag }}</ion-badge>
+          <ion-badge [class.available]="r.statut === 'Disponible'" [class.unavailable]="r.statut === 'Pas Disponible'">
+            {{ r.statut }}
+          </ion-badge>
+        </div>
+        <div *ngIf="r.note" class="note">
+          {{ r.note }}
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- footer navigation -->
+<app-footer></app-footer>

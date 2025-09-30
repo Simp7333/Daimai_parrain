@@ -1,0 +1,61 @@
+<app-header></app-header>
+<ion-content fullscreen>
+
+  <!-- KPI Cards -->
+  <div class="sponsorship-cards kpi-cards">
+    <ion-card *ngFor="let item of kpis">
+      <ion-card-content>
+        <div>
+          <p>{{ item.label }}</p>
+          <h3>{{ item.value }}</h3>
+        </div>
+        <div class="stat-icon" [ngStyle]="{'background-color': item.bgColor}">
+          <ion-icon class="icon" [name]="item.icon"></ion-icon>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+
+  <!-- Evolution mensuelle -->
+  <ion-card class="card-ion">
+    <ion-card-header>
+      <ion-card-title>Évolution mensuelle</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <app-data-table [columns]="['mois', 'contribue', 'depense']" [data]="evolution"></app-data-table>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Impact -->
+  <ion-card class="card-ion">
+    <ion-card-header>
+      <ion-card-title>Impact</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="impact-list">
+        <div *ngFor="let item of impact" class="impact-item">
+          <h2>{{item.value}}</h2>
+          <p>{{item.label}}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Répartition -->
+  <ion-card class="card-ion">
+    <ion-card-header>
+      <ion-card-title>Répartition des dépenses</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <app-data-table [columns]="['item', 'montant', 'part']" [data]="repartition"></app-data-table>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+<app-footer></app-footer>
+
+
+
+
+

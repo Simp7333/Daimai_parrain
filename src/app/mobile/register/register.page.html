@@ -1,0 +1,23 @@
+<ion-content class="ion-padding page-register" fullscreen>
+  <div class="header-container">
+    <ion-icon name="close-circle-outline" class="close-button"></ion-icon>
+    <img src="/assets/icon/logo.png" alt="Daimai Logo" class="logo" />
+    <h1 class="page-title">Inscription</h1>
+  </div>
+  
+  <app-auth-form
+    [formTitle]="''"
+    [formGroup]="registerForm"
+    [fields]="registerFields"
+    [submitLabel]="'Inscription'"
+    [errorMessages]="registerErrors"
+    (submitForm)="onRegister()"
+  >
+  </app-auth-form>
+
+  <div class="login-link">
+    <p>Vous avez déjà un compte ? 
+      <a routerLink="/login">connexion</a>
+    </p>
+  </div>
+</ion-content>

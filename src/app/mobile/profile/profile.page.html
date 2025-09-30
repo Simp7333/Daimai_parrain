@@ -1,0 +1,95 @@
+<!-- profile.page.html -->
+<ion-content class="profile-container">
+
+  <!-- État de chargement -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Chargement du profil...</p>
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="!isLoading && childProfile">
+    <!-- En-tête profil -->
+    <div class="profile-header">
+      <ion-icon name="chevron-back-outline" class="back-btn" (click)="goBack()"></ion-icon>      
+      <h2 class="name">{{ childProfile.name }}</h2>
+      <div class="profile-info">
+        <div class="photo">
+          <img [src]="childProfile.photo" [alt]="'photo de ' + childProfile.name" />
+        </div>
+        <div class="details">
+          <p><strong>Genre:</strong> {{ childProfile.gender }}</p>
+          <p><strong>Date de naissance:</strong> {{ childProfile.birthDate }}</p>
+          <p><strong>Âge:</strong> {{ childProfile.age }} ans</p>
+          <p><strong>Niveau scolaire:</strong> {{ childProfile.schoolLevel }}</p>
+          <p><strong>Besoins:</strong> {{ getNeedsText() }}</p>
+        </div>
+      </div>
+      <div class="amount">
+        {{ getFormattedAmount() }}
+      </div>
+    </div>
+    
+    <!-- Association -->
+    <div class="association-card">
+      <div class="assoc-badge">
+        <img [src]="childProfile.association.logo" [alt]="'Logo ' + childProfile.association.name" />
+      </div>
+
+      <div class="assoc-content">
+        <h3 class="assoc-title">{{ childProfile.association.name }}</h3>
+        <p class="assoc-text">
+          {{ childProfile.association.description }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Section Bonjour -->
+    <div class="bonjour-section">
+      <h3>Bonjour</h3>
+      <p>
+        {{ childProfile.greeting }}
+      </p>
+    </div>
+
+    <!-- Pourquoi aider -->
+    <div class="aider-section">
+      <h3>Pourquoi aider {{ childProfile.name }}</h3>
+      <div class="box">
+        {{ childProfile.whyHelp }}
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="actions">
+      <ion-button fill="clear" class="share" (click)="shareProfile()">
+        <ion-icon name="share-outline" slot="start"></ion-icon>
+        Partager le profil
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        [color]="childProfile.isSponsored ? 'medium' : 'success'" 
+        class="sponsor"
+        [disabled]="childProfile.isSponsored || isSponsoring"
+        (click)="sponsorChild()">
+        <ion-icon 
+          [name]="childProfile.isSponsored ? 'checkmark-circle' : 'heart'" 
+          slot="start">
+        </ion-icon>
+        {{ childProfile.isSponsored ? 'Déjà parrainé.e' : 'Parrainer' }}
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="!isLoading && !childProfile" class="error-container">
+    <ion-icon name="alert-circle-outline" size="large"></ion-icon>
+    <h3>Erreur de chargement</h3>
+    <p>Impossible de charger le profil de l'enfant.</p>
+    <ion-button fill="outline" (click)="loadChildProfile('1')">
+      Réessayer
+    </ion-button>
+  </div>
+
+</ion-content>

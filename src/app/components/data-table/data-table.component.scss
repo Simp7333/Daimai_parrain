@@ -1,0 +1,40 @@
+.header-row{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; 
+  padding: 8px 8px;
+  margin-bottom: 0%;
+  align-items: center;
+  width:100%;
+}
+.data-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; 
+  background-color: rgba(217, 217, 217, 0.4);
+  border-radius: 6px ;
+  padding: 8px 8px;
+  margin-top: 0%;
+  align-items: center;
+  width:100%;
+
+}
+ion-list {
+  --ion-background-color: transparent;
+  margin: 0;
+  padding: 0;
+  width:100%;
+
+}
+
+.header {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.col {
+  font-size: 14px;
+}
+
+
+

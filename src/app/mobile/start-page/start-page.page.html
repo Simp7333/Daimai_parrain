@@ -1,0 +1,34 @@
+<ion-header class="header">
+  <ion-buttons slot="start">
+    <ion-button fill="clear" (click)="goToScreen()" slot="icon-only">
+      <ion-icon name="chevron-back-outline" class="back-btn"></ion-icon>
+      <span style="display:none" *ngIf="logClick()"></span>
+    </ion-button>
+  </ion-buttons>
+  <ion-title class="title">Bienvenue</ion-title>
+</ion-header>
+<ion-content fullscreen>
+  <!-- Section 1 -->
+  <div class="section section1">
+    <div class="overlay">
+      <p>PARRAINER</p>
+      <h2>Un enfant</h2>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section section2">
+    <div class="overlay">
+      <p>OFFRIR</p>
+      <h2>Un cahier</h2>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section section3">
+    <div class="overlay">
+      <p>CONSTRUIRE</p>
+      <h2>Un avenir</h2>
+    </div>
+  </div>
+</ion-content>

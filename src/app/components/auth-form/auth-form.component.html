@@ -1,0 +1,54 @@
+<div class="auth-form">
+  <h2 class="form-title" *ngIf="formTitle">{{ formTitle }}</h2>
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-fields">
+      <div class="form-group" *ngFor="let f of fields">
+        <!-- Input classique -->
+        <ion-input
+          *ngIf="f.type === 'input'"
+          [type]="f.inputType || 'text'"
+          [formControlName]="f.formControlName"
+          [placeholder]="f.placeholder"
+          class="custom-input">
+        </ion-input>
+
+        <!-- Select (dropdown) -->
+        <ion-select
+          *ngIf="f.type === 'select'"
+          [formControlName]="f.formControlName"
+          [placeholder]="f.placeholder"
+          class="custom-select">
+          <ion-select-option *ngFor="let option of f.options" [value]="option">
+            {{ option }}
+          </ion-select-option>
+        </ion-select>
+
+        <!-- Téléphone avec préfixe -->
+        <div class="phone-group" *ngIf="f.type === 'phone'">
+          <ion-select
+            [formControlName]="f.countryCodeFormControlName"
+            class="custom-select phone-prefix">
+            <ion-select-option *ngFor="let code of f.countryCodes" [value]="code">{{ code }}</ion-select-option>
+          </ion-select>
+          <ion-input
+            [type]="'tel'"
+            [formControlName]="f.formControlName"
+            [placeholder]="f.placeholder"
+            class="custom-input phone-number">
+          </ion-input>
+        </div>
+
+        <!-- Affichage des erreurs -->
+        <ion-text color="danger" *ngIf="formGroup.get(f.formControlName)?.touched && formGroup.get(f.formControlName)?.invalid">
+          {{ errorMessages[f.formControlName] }}
+        </ion-text>
+      </div>
+    </div>
+
+    <ion-button expand="block" type="submit" class="submit-btn">
+      {{ submitLabel }}
+    </ion-button>
+  </form>
+</div>
+
+

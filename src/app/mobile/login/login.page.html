@@ -1,0 +1,20 @@
+
+<ion-content [fullscreen]="true">
+  <div class="header-container">
+    <ion-icon name="close-circle-outline" class="close-button"></ion-icon>
+    <img src="/assets/icon/logo.png" alt="Daimai Logo" class="logo" />
+  </div>
+      <app-auth-form
+        [formTitle]="'Connexion'"
+        [formGroup]="loginForm"
+        [fields]="loginFields"
+        [submitLabel]="'Connexion'"
+        [errorMessages]="loginErrors"
+        (submitForm)="onLogin()"
+      >
+      </app-auth-form>
+      <div class="login-link">
+          <p>Pas de compte ? <a routerLink="/register">Créer un compte</a></p>
+        </div>
+
+</ion-content>

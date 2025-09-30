@@ -1,0 +1,62 @@
+
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  position: relative;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  color: #c0c0c0;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.page-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: #0d3b2e;
+  margin-bottom: 20px;
+}
+
+.app-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #0d3b2e;
+}
+.login-link {
+   margin-top: 20px;
+  font-size: 0.9rem;
+  color: #1aa331;
+  background: #CFFFE2;
+  margin-left: 20px;
+  padding: 8px;
+  bottom: 0;
+  left: 0;
+  width: 350px;
+  z-index: 10;
+  max-height: 50px;
+  overflow: auto;
+  text-align: center;
+}
+
+.login-link p {
+  color: #757575;
+}
+
+.login-link a {
+  color: #1aa331;
+  text-decoration: none;
+  font-weight: bold;
+}
+
